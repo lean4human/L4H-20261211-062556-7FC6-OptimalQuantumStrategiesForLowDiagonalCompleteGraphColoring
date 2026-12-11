@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-062556-7FC6-OptimalQuantumStrategiesForLowDiagonalCompleteGraphColoring",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Construct a general optimal quantum strategy for the following complete-graph coloring game. For every choice of the game parameters in the stated range, give the two local dimensions, the shared state and the measurement for each local input. Prove that its winning probability is at least that of every finite-dimensional quantum strategy for those parameters.\n\nThe referee draws an ordered pair of vertices $(x,y)\\in[n]^2$. Each pair with $x=y$ has probability $p/n$, and each pair with $x\\ne y$ has probability $(1-p)/(n(n-1))$. Alice receives $x$ and Bob receives $y$. They return colors $a,b\\in[m]$ and win exactly when $(x=y)\\iff(a=b)$.\n\nFor a strategy $S$ with state $\\psi$ and local projections $A_x^a,B_y^b$, set\n$$c_{xy}(S)=\\sum_{a\\in[m]}\\langle\\psi,(A_x^a\\otimes B_y^a)\\psi\\rangle.$$\nThe winning probability to be maximized is\n$$W_{n,m,p}(S)=\\frac{p}{n}\\sum_{x\\in[n]}c_{xx}(S)\n+\\frac{1-p}{n(n-1)}\\sum_{\\substack{x,y\\in[n]\\\\x\\ne y}}\\bigl(1-c_{xy}(S)\\bigr).$$",
+          "title": "Optimal quantum strategies for complete-graph coloring at low diagonal weight",
+          "value": "A general optimal construction would determine the finite-dimensional quantum value throughout the low-diagonal interval and supply a strategy attaining it for every choice of game parameters in that interval."
+        },
+        "zh": {
+          "statement": "为下述完全图着色博弈构造一个通用的最优量子策略。对规定范围内的每组博弈参数，给出两个局部维数、共享态及每个局部输入对应的测量，并证明其获胜概率至少与同一组参数下任意有限维量子策略的获胜概率一样高。\n\n裁判抽取有序顶点对 $(x,y)\\in[n]^2$。每个满足 $x=y$ 的输入对的概率为 $p/n$，每个满足 $x\\ne y$ 的输入对的概率为 $(1-p)/(n(n-1))$。Alice 收到 $x$，Bob 收到 $y$。两人各自输出颜色 $a,b\\in[m]$，当且仅当 $(x=y)\\iff(a=b)$ 成立时获胜。\n\n对于共享态为 $\\psi$、局部投影为 $A_x^a,B_y^b$ 的策略 $S$，令\n$$c_{xy}(S)=\\sum_{a\\in[m]}\\langle\\psi,(A_x^a\\otimes B_y^a)\\psi\\rangle.$$\n要最大化的获胜概率为\n$$W_{n,m,p}(S)=\\frac{p}{n}\\sum_{x\\in[n]}c_{xx}(S)\n+\\frac{1-p}{n(n-1)}\\sum_{\\substack{x,y\\in[n]\\\\x\\ne y}}\\bigl(1-c_{xy}(S)\\bigr).$$",
+          "title": "完全图着色博弈在低对角权重下的最优量子策略",
+          "value": "通用的最优策略构造将确定整个低对角权重区间内的有限维量子博弈值，并为区间内每组博弈参数给出达到该值的策略。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Will Bolduc",
+          "Michael Jennings"
+        ],
+        "locator": "Section Five, subsection One, opening paragraph, quantum clause of the first sentence and the request for a general strategy in the second sentence, printed page twenty-eight. The game and strategy model are given in Section One, subsection Two, Section Two, and Section Four, subsection Four.",
+        "path": "README.md",
+        "prior_credit": "Will Bolduc and Michael Jennings posed the question, defined the game, found the synchronous quantum optimum and proved global optimality of their synchronous construction from the stated sufficient diagonal weight onward. They studied other candidate quantum strategies in the preceding section.",
+        "revision": "6392abeae6b5c0795827e0feba9c8a58482b162a",
+        "sha256": "1ef181a7dc0e2ddac0aa1e33c8564ba7eca2089127299b21e3301d6f95fb1246"
+      },
+      "state": "preparing",
+      "target_digest": "e2f1cb22e598ea76dc0020583cc4d5457e71c1dbf4debe652900095f08e4887e"
+    }
+  }
 }
