@@ -24,6 +24,30 @@
           "value": "通用的最优策略构造将确定整个低对角权重区间内的有限维量子博弈值，并为区间内每组博弈参数给出达到该值的策略。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero and the sufficient upper threshold are excluded by strict inequalities. With at least two colors and more vertices than colors, each probability denominator is positive, and the threshold lies in the positive interval up to one half. The two-color case is included.",
+        "correspondence": {
+          "conclusion": "One family gives a valid strategy for each permitted parameter triple. Its winning probability is an attained upper bound on that of every valid finite-dimensional strategy for that triple.",
+          "correspondence": "The strategy is a dependent tuple of dimensions, complex state coordinates and local matrices. The score expands tensor-product expectations and sums over ordered pairs. The final comparison places the arbitrary competitor on the lesser side of the inequality.",
+          "definitions": "Section One, subsection Two specifies the ordered-input distribution and winning predicate. Section Two defines the score from output agreement. Section Four specifies the finite-dimensional bipartite pure state and complete local projective measurements and gives the agreement probability by the Born rule.",
+          "hypotheses": "The number of colors is at least two and strictly smaller than the number of vertices. The real diagonal weight is positive and strictly below the stated sufficient quantum bound. Each strategy uses positive finite local dimensions, a unit bipartite state and complete projective measurements for all of its local inputs.",
+          "reviewer": "site-review-si254um84vEj7lfXHB1QXeNEy5CCyOnkHEQIlzpNt3E",
+          "scope": "The frozen question asks for a general maximizing family as requested in the opening paragraph. The same paragraph also contains a classical question and a separate question about the onset of synchronous optimality. The subsequent paragraphs ask about entanglement requirements and real orthogonal realizations.",
+          "source_statement": "Bolduc and Jennings, Quantum Coloring Games on Complete Graphs, version one, printed page twenty-eight, Section Five, subsection One. The opening quantum clause identifies the strict low-diagonal range. The next sentence explicitly asks for a general optimal strategy."
+        },
+        "dependencies": "The reduction to pure states with projective measurements follows the purification and Naimark argument cited in Section Four, subsection Four. Section Two, subsection Two gives the convex averaging argument for mixtures. The Lean target uses Mathlib finite sums, complex numbers and matrices.",
+        "domains": "The size parameters are natural numbers and the weight is real. Inputs and outputs are finite zero-based index sets. Each candidate has its own pair of arbitrary positive finite dimensions. State and measurement coordinates are complex.",
+        "evidence": {
+          "audit_sha256": "3edf9e3678cf415a2d8bbc295b333861a02db102fd452e4b321e768e1d902461",
+          "owner_pull_request": 1,
+          "proposal_sha256": "73896b545a71b15fe309ca7abb7aabbdb50c07228fe2417b3192dadb641f2128"
+        },
+        "nonvacuity": "Three vertices, two colors and diagonal weight one quarter satisfy the parameter inequalities. One-dimensional constant-output strategies give complete local projective measurements for any legal parameters and furnish valid competitors.",
+        "preparer": "site-publication-6392abeae6b5c0795827e0feba9c8a58482b162a",
+        "reviewer": "site-review-si254um84vEj7lfXHB1QXeNEy5CCyOnkHEQIlzpNt3E",
+        "source_sha256": "1ef181a7dc0e2ddac0aa1e33c8564ba7eca2089127299b21e3301d6f95fb1246",
+        "target_digest": "e2f1cb22e598ea76dc0020583cc4d5457e71c1dbf4debe652900095f08e4887e"
+      },
       "source": {
         "authors": [
           "Will Bolduc",
@@ -35,7 +59,7 @@
         "revision": "6392abeae6b5c0795827e0feba9c8a58482b162a",
         "sha256": "1ef181a7dc0e2ddac0aa1e33c8564ba7eca2089127299b21e3301d6f95fb1246"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e2f1cb22e598ea76dc0020583cc4d5457e71c1dbf4debe652900095f08e4887e"
     }
   }
