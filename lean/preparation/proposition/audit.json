@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The two-color case is included and then the threshold is one half. Zero and the stated upper threshold are excluded. Greater vertex count gives positive denominators.",
+      "clause": "parameter-domain",
+      "conclusion": "Every legal triple requires a valid optimal witness. The denominator and the numerator of the upper threshold have exactly the factors and subtractions used in the original question.",
+      "definitions": "The zero-based vertex and color labels used throughout the statement correspond to Fin of the vertex and color counts. The threshold is formed using real arithmetic after coercing both counts.",
+      "dependencies": "The underlying game domain comes from Section One, subsection Two. The additional strict upper bound comes from Section Five, subsection One and agrees with the sufficient bound in Theorem Four dot Four dot Five.",
+      "hypotheses": "The two size inequalities and both strict real inequalities match the model in Section One, subsection Two and the first quantum clause in Section Five, subsection One.",
+      "nonvacuity": "For three vertices and two colors the threshold is one half, so the real weight one quarter lies strictly inside the permitted interval.",
+      "quantifiers": "The global construction and its correctness both range over arbitrary natural counts and a real weight, with the same domain predicate in both places.",
+      "scope_and_credit": "The bound is the authors' sufficient quantum threshold. Its complementary open interval is the stated range of their quantum question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One-dimensional local spaces and zero projections for unused outcomes are legal. Unequal local dimensions and both synchronous and nonsynchronous measurements are permitted.",
+      "clause": "strategy-data-and-validity",
+      "conclusion": "The constructed strategy and each comparator are checked by the same validity predicate. Its matrices depend on the player's local input and color only.",
+      "definitions": "The product basis coordinates encode the bipartite vector. Conjugate transpose and idempotence give orthogonal projections, and the sum to the identity gives a complete projective measurement.",
+      "dependencies": "The projective pure-state model is given at the start of Section Four and justified in subsection Four by purification and Naimark dilation in finite dimension.",
+      "hypotheses": "Each candidate has two positive dimensions and a norm-one state. Alice and Bob have separate input-indexed measurement families with the same color alphabet.",
+      "nonvacuity": "A shared scalar unit state and the identity at one chosen color for each player, with zero projections at all remaining colors, satisfy the conditions.",
+      "quantifiers": "Each candidate chooses its own two finite dimensions. The measurement conditions hold for each local input and outcome, and orthogonality holds for every distinct outcome pair.",
+      "scope_and_credit": "The model follows Bolduc and Jennings. Their synchronous Fourier strategy is a particular family in this domain, which also admits arbitrary nonsynchronous strategies.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both orientations of any unequal pair occur, and each diagonal pair occurs once. The vertex count is at least three, so the off-diagonal denominator is positive.",
+      "clause": "ordered-inputs-and-win-rule",
+      "conclusion": "Equal inputs contribute the probability of identical outputs. Unequal inputs contribute its complement. These are the two success cases of the source biconditional.",
+      "definitions": "Each diagonal pair carries the total diagonal weight divided by the vertex count. Each off-diagonal pair carries the remaining weight divided by the number of ordered unequal pairs.",
+      "dependencies": "The ordered law and winning rule are given in Section One, subsection Two. The two cases are evaluated using output agreement in Section Two, subsection One.",
+      "hypotheses": "The size and weight assumptions make both coefficients positive. Alice receives the first input and Bob the second input.",
+      "nonvacuity": "There are as many diagonal pairs as vertices and the vertex count times one less than itself off-diagonal pairs. Their combined probability mass is one.",
+      "quantifiers": "The outer sum ranges over every ordered pair of vertices. The conditional selects a branch according to equality of the two inputs for each pair.",
+      "scope_and_credit": "The weighted rule follows the original complete-graph game of Bolduc and Jennings for every allowed ordered input pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero local projection contributes zero. The product-basis expression permits different local dimensions and does not require the two inputs to be equal.",
+      "clause": "born-agreement",
+      "conclusion": "The expression gives the conditional probability that the outputs coincide. Taking the real part preserves this probability on every valid strategy.",
+      "definitions": "The common label is used for both local projections. The two matrix entries encode the tensor-product entry, paired with the conjugate row state coordinate and the column state coordinate.",
+      "dependencies": "The displayed Born rule in Section Four, subsection Four gives this color sum. The tensor-product expectation is expressed in coordinates in the Target.",
+      "hypotheses": "The local matrices are self-adjoint projections from complete measurements, and the vector has unit norm, so the expectation is real and gives a Born probability.",
+      "nonvacuity": "Constant equal colors give agreement one on every input pair, and constant distinct colors give agreement zero on every input pair.",
+      "quantifiers": "For each pair of inputs the agreement sum ranges over every shared color label and over every row and column of the bipartite product basis.",
+      "scope_and_credit": "The target follows the authors' definition of output agreement for arbitrary finite-dimensional competitors, including nonsynchronous ones.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An all-equal output strategy scores the diagonal weight, and a strategy with two distinct constant colors scores its complement. Both checks use the two branches as written.",
+      "clause": "winning-probability",
+      "conclusion": "The target sums output agreement on equal inputs and output disagreement on unequal inputs with the same two coefficients as the frozen displayed score.",
+      "definitions": "The quantity being optimized is the weighted winning probability. The two coefficients are fixed by the referee distribution and the terms depend on the chosen strategy.",
+      "dependencies": "Section Two, subsection One derives this diagonal plus off-diagonal expression directly from the winning predicate.",
+      "hypotheses": "The positive denominators and valid measurements are supplied by the parameter and strategy predicates. Total pair weight is one.",
+      "nonvacuity": "At the admissible three-vertex, two-color example these constant-output families give distinct scores, so the direction of the comparison has substantive content.",
+      "quantifiers": "Both finite sums cover all vertex inputs. Splitting the conditional collects exactly one diagonal sum and one ordered off-diagonal sum.",
+      "scope_and_credit": "The score represents the probability in the Bolduc and Jennings model, before the affine rescaling also discussed in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison permits ties and allows synchrony when it is optimal. Dimensions may vary with the parameters, and the existential quantifier imposes no fixed dimension cap.",
+      "clause": "universal-attainment",
+      "conclusion": "The witness attains the finite-dimensional quantum optimum because every competitor's score is less than or equal to its score. A convex average of competitor scores is bounded by the same attained value.",
+      "definitions": "The witness includes dimensions, a shared state and all local measurements. Validity and winning probability use the same definitions for the witness and each competitor in the score comparison.",
+      "dependencies": "The second sentence in Section Five, subsection One asks for a general construction, and Section Two, subsection Two explains why optimizing the pure strategies suffices for mixtures.",
+      "hypotheses": "The parameter restriction applies to each family member and the competitor has to satisfy the same validity predicate. The witness itself must satisfy that predicate as a separate conjunct.",
+      "nonvacuity": "Constant-output strategies give legitimate competitors for every permitted triple. Attainment and the universal upper bound add substantive obligations beyond strategy validity.",
+      "quantifiers": "A single dependent family supplies one strategy for each legal parameter triple. After fixing that triple, the final universal quantifier ranges over every valid competitor of any finite local dimensions.",
+      "scope_and_credit": "Bolduc and Jennings pose the general optimizing-strategy question in the opening paragraph. The formal witness captures attainment and domination, and the frozen prose asks the solver to describe the family.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "73896b545a71b15fe309ca7abb7aabbdb50c07228fe2417b3192dadb641f2128",
+  "repository": "lean4human/L4H-20261211-062556-7FC6-OptimalQuantumStrategiesForLowDiagonalCompleteGraphColoring",
+  "reviewer_operation": "site-review-si254um84vEj7lfXHB1QXeNEy5CCyOnkHEQIlzpNt3E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the full quantum construction asked for by Bolduc and Jennings in the first two sentences of the opening paragraph. They account for the entire strict parameter range, the local dimension and measurement data, the ordered input law, the win condition, the Born agreement formula, the weighted score, validity, attainment and the bound against all finite-dimensional competitors. Purification and dilation justify the pure projective model, and convex averaging preserves the bound. The classical closed form, the exact onset of synchronous optimality, the entanglement question and the real orthogonal realization are separate source questions.",
+  "source_digest": "1ef181a7dc0e2ddac0aa1e33c8564ba7eca2089127299b21e3301d6f95fb1246",
+  "target_id": "proposition"
+}

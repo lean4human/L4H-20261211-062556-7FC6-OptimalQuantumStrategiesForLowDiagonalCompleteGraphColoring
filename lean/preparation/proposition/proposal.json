@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,m$ be natural numbers with $2\\le m<n$, write $[k]=\\{0,\\ldots,k-1\\}$, and let $p$ be real with\n$$0<p<\\frac{2n-m}{(m+2)n-2m}.$$",
+      "id": "parameter-domain",
+      "lean_fragment": "  let inRange := fun (n m : ℕ) (p : ℝ) =>\n    2 ≤ m ∧ m < n ∧ 0 < p ∧\n      p < (2 * (n : ℝ) - (m : ℝ)) /\n        (((m : ℝ) + 2) * (n : ℝ) - 2 * (m : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The players can prepare a shared state before receiving their inputs and cannot communicate after the inputs arrive. A pure strategy consists of arbitrary positive finite dimensions $d_A,d_B$, a unit vector $\\psi\\in\\mathbb{C}^{d_A}\\otimes\\mathbb{C}^{d_B}$, and a complete projective measurement with outcomes in $[m]$ for each player's input. Each measurement is a family of pairwise orthogonal self-adjoint projections summing to the identity. Both synchronous and nonsynchronous strategies are allowed. Mixed strategies average pure-strategy winning probabilities, so an attained upper bound over pure strategies also bounds all mixtures.",
+      "id": "strategy-data-and-validity",
+      "lean_fragment": "  let Strategy := fun (n m : ℕ) =>\n    Σ dA : ℕ, Σ dB : ℕ,\n      ((Fin dA × Fin dB) → ℂ) ×\n        (Fin n → Fin m → Matrix (Fin dA) (Fin dA) ℂ) ×\n        (Fin n → Fin m → Matrix (Fin dB) (Fin dB) ℂ)\n  let isPVM := fun (n m d : ℕ)\n      (P : Fin n → Fin m → Matrix (Fin d) (Fin d) ℂ) =>\n    (∀ x a, (P x a).conjTranspose = P x a) ∧\n      (∀ x a, P x a * P x a = P x a) ∧\n      (∀ x a b, a ≠ b → P x a * P x b = 0) ∧\n      (∀ x, (∑ a : Fin m, P x a) = 1)\n  let valid := fun (n m : ℕ) (S : Strategy n m) =>\n    let ⟨dA, dB, ψ, A, B⟩ := S\n    0 < dA ∧ 0 < dB ∧\n      (∑ i : Fin dA × Fin dB, Complex.normSq (ψ i)) = 1 ∧\n      isPVM n m dA A ∧ isPVM n m dB B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The referee draws an ordered pair of vertices $(x,y)\\in[n]^2$. Each pair with $x=y$ has probability $p/n$, and each pair with $x\\ne y$ has probability $(1-p)/(n(n-1))$. Alice receives $x$ and Bob receives $y$. They return colors $a,b\\in[m]$ and win exactly when $(x=y)\\iff(a=b)$.",
+      "id": "ordered-inputs-and-win-rule",
+      "lean_fragment": "    let agreement := fun (x y : Fin n) =>\n      Complex.re (∑ a : Fin m, ∑ i : Fin dA × Fin dB, ∑ j : Fin dA × Fin dB,\n        star (ψ i) * A x a i.1 j.1 * B y a i.2 j.2 * ψ j)\n    ∑ x : Fin n, ∑ y : Fin n,\n      if x = y then p / (n : ℝ) * agreement x y\n      else (1 - p) / ((n : ℝ) * ((n : ℝ) - 1)) * (1 - agreement x y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a strategy $S$ with state $\\psi$ and local projections $A_x^a,B_y^b$, set\n$$c_{xy}(S)=\\sum_{a\\in[m]}\\langle\\psi,(A_x^a\\otimes B_y^a)\\psi\\rangle.$$",
+      "id": "born-agreement",
+      "lean_fragment": "    let agreement := fun (x y : Fin n) =>\n      Complex.re (∑ a : Fin m, ∑ i : Fin dA × Fin dB, ∑ j : Fin dA × Fin dB,\n        star (ψ i) * A x a i.1 j.1 * B y a i.2 j.2 * ψ j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The winning probability to be maximized is\n$$W_{n,m,p}(S)=\\frac{p}{n}\\sum_{x\\in[n]}c_{xx}(S)\n+\\frac{1-p}{n(n-1)}\\sum_{\\substack{x,y\\in[n]\\\\x\\ne y}}\\bigl(1-c_{xy}(S)\\bigr).$$",
+      "id": "winning-probability",
+      "lean_fragment": "    ∑ x : Fin n, ∑ y : Fin n,\n      if x = y then p / (n : ℝ) * agreement x y\n      else (1 - p) / ((n : ℝ) * ((n : ℝ) - 1)) * (1 - agreement x y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Construct a general optimal quantum strategy for the following complete-graph coloring game. For every choice of the game parameters in the stated range, give the two local dimensions, the shared state and the measurement for each local input. Prove that its winning probability is at least that of every finite-dimensional quantum strategy for those parameters.",
+      "id": "universal-attainment",
+      "lean_fragment": "  ∃ construct : ∀ (n m : ℕ) (p : ℝ), inRange n m p → Strategy n m,\n    ∀ (n m : ℕ) (p : ℝ) (h : inRange n m p),\n      valid n m (construct n m p h) ∧\n        ∀ S : Strategy n m, valid n m S →\n          win n m p S ≤ win n m p (construct n m p h)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6392abeae6b5c0795827e0feba9c8a58482b162a",
+  "reading": {
+    "en": {
+      "contribution": "Give a family of finite-dimensional strategies specifying the local dimensions, a unit shared state and a projective measurement for each local input. Prove that each strategy is valid and that its winning probability bounds every finite-dimensional quantum competitor for the same parameters.",
+      "credit": "Will Bolduc and Michael Jennings posed the question. They determined the synchronous quantum value, proved that their synchronous construction is quantum optimal from a sufficient diagonal weight upward, and compared candidate strategies at smaller weights.",
+      "motivation": "At small diagonal weights, requiring equal answers on equal inputs can reduce the probability of winning. Finding an optimal strategy throughout this interval would determine the finite-dimensional quantum value and show how to attain it.",
+      "statement": "Construct a general optimal quantum strategy for the following complete-graph coloring game. For every choice of the game parameters in the stated range, give the two local dimensions, the shared state and the measurement for each local input. Prove that its winning probability is at least that of every finite-dimensional quantum strategy for those parameters.\n\nThe referee draws an ordered pair of vertices $(x,y)\\in[n]^2$. Each pair with $x=y$ has probability $p/n$, and each pair with $x\\ne y$ has probability $(1-p)/(n(n-1))$. Alice receives $x$ and Bob receives $y$. They return colors $a,b\\in[m]$ and win exactly when $(x=y)\\iff(a=b)$.\n\nFor a strategy $S$ with state $\\psi$ and local projections $A_x^a,B_y^b$, set\n$$c_{xy}(S)=\\sum_{a\\in[m]}\\langle\\psi,(A_x^a\\otimes B_y^a)\\psi\\rangle.$$\nThe winning probability to be maximized is\n$$W_{n,m,p}(S)=\\frac{p}{n}\\sum_{x\\in[n]}c_{xx}(S)\n+\\frac{1-p}{n(n-1)}\\sum_{\\substack{x,y\\in[n]\\\\x\\ne y}}\\bigl(1-c_{xy}(S)\\bigr).$$",
+      "title": "Optimal quantum strategies for complete-graph coloring at low diagonal weight"
+    },
+    "zh": {
+      "contribution": "构造覆盖整个指定区间的一族有限维策略，给出双方的局部维数、共享单位态及各自每个输入的投影测量，并证明每个策略合法且其胜率支配同一参数下所有有限维量子策略。",
+      "credit": "威尔·博尔达克与迈克尔·詹宁斯提出了这项问题。他们求出了同步量子值，证明其同步构造在达到论文所给的充分权重阈值后量子最优，并比较了较低权重下的候选策略。",
+      "motivation": "对角权重较小时，要求双方在相同输入下总是给出相同颜色可能降低胜率。找出整个区间内的最优策略，就能确定有限维量子博弈值并说明如何达到该值。",
+      "statement": "为下述完全图着色博弈构造一个通用的最优量子策略。对规定范围内的每组博弈参数，给出两个局部维数、共享态及每个局部输入对应的测量，并证明其获胜概率至少与同一组参数下任意有限维量子策略的获胜概率一样高。\n\n裁判抽取有序顶点对 $(x,y)\\in[n]^2$。每个满足 $x=y$ 的输入对的概率为 $p/n$，每个满足 $x\\ne y$ 的输入对的概率为 $(1-p)/(n(n-1))$。Alice 收到 $x$，Bob 收到 $y$。两人各自输出颜色 $a,b\\in[m]$，当且仅当 $(x=y)\\iff(a=b)$ 成立时获胜。\n\n对于共享态为 $\\psi$、局部投影为 $A_x^a,B_y^b$ 的策略 $S$，令\n$$c_{xy}(S)=\\sum_{a\\in[m]}\\langle\\psi,(A_x^a\\otimes B_y^a)\\psi\\rangle.$$\n要最大化的获胜概率为\n$$W_{n,m,p}(S)=\\frac{p}{n}\\sum_{x\\in[n]}c_{xx}(S)\n+\\frac{1-p}{n(n-1)}\\sum_{\\substack{x,y\\in[n]\\\\x\\ne y}}\\bigl(1-c_{xy}(S)\\bigr).$$",
+      "title": "完全图着色博弈在低对角权重下的最优量子策略"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-062556-7FC6-OptimalQuantumStrategiesForLowDiagonalCompleteGraphColoring",
+  "review_scope": {
+    "boundary_cases": "Zero and the sufficient upper threshold are excluded by strict inequalities. With at least two colors and more vertices than colors, each probability denominator is positive, and the threshold lies in the positive interval up to one half. The two-color case is included.",
+    "correspondence": {
+      "conclusion": "One family gives a valid strategy for each permitted parameter triple. Its winning probability is an attained upper bound on that of every valid finite-dimensional strategy for that triple.",
+      "correspondence": "The strategy is a dependent tuple of dimensions, complex state coordinates and local matrices. The score expands tensor-product expectations and sums over ordered pairs. The final comparison places the arbitrary competitor on the lesser side of the inequality.",
+      "definitions": "Section One, subsection Two specifies the ordered-input distribution and winning predicate. Section Two defines the score from output agreement. Section Four specifies the finite-dimensional bipartite pure state and complete local projective measurements and gives the agreement probability by the Born rule.",
+      "hypotheses": "The number of colors is at least two and strictly smaller than the number of vertices. The real diagonal weight is positive and strictly below the stated sufficient quantum bound. Each strategy uses positive finite local dimensions, a unit bipartite state and complete projective measurements for all of its local inputs.",
+      "reviewer": "site-review-si254um84vEj7lfXHB1QXeNEy5CCyOnkHEQIlzpNt3E",
+      "scope": "The frozen question asks for a general maximizing family as requested in the opening paragraph. The same paragraph also contains a classical question and a separate question about the onset of synchronous optimality. The subsequent paragraphs ask about entanglement requirements and real orthogonal realizations.",
+      "source_statement": "Bolduc and Jennings, Quantum Coloring Games on Complete Graphs, version one, printed page twenty-eight, Section Five, subsection One. The opening quantum clause identifies the strict low-diagonal range. The next sentence explicitly asks for a general optimal strategy."
+    },
+    "dependencies": "The reduction to pure states with projective measurements follows the purification and Naimark argument cited in Section Four, subsection Four. Section Two, subsection Two gives the convex averaging argument for mixtures. The Lean target uses Mathlib finite sums, complex numbers and matrices.",
+    "domains": "The size parameters are natural numbers and the weight is real. Inputs and outputs are finite zero-based index sets. Each candidate has its own pair of arbitrary positive finite dimensions. State and measurement coordinates are complex.",
+    "nonvacuity": "Three vertices, two colors and diagonal weight one quarter satisfy the parameter inequalities. One-dimensional constant-output strategies give complete local projective measurements for any legal parameters and furnish valid competitors.",
+    "preparer": "site-publication-6392abeae6b5c0795827e0feba9c8a58482b162a",
+    "reviewer": "site-review-si254um84vEj7lfXHB1QXeNEy5CCyOnkHEQIlzpNt3E",
+    "source_sha256": "1ef181a7dc0e2ddac0aa1e33c8564ba7eca2089127299b21e3301d6f95fb1246",
+    "target_digest": "e2f1cb22e598ea76dc0020583cc4d5457e71c1dbf4debe652900095f08e4887e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Will Bolduc",
+      "Michael Jennings"
+    ],
+    "locator": "Section Five, subsection One, opening paragraph, quantum clause of the first sentence and the request for a general strategy in the second sentence, printed page twenty-eight. The game and strategy model are given in Section One, subsection Two, Section Two, and Section Four, subsection Four.",
+    "path": "README.md",
+    "prior_credit": "Will Bolduc and Michael Jennings posed the question, defined the game, found the synchronous quantum optimum and proved global optimality of their synchronous construction from the stated sufficient diagonal weight onward. They studied other candidate quantum strategies in the preceding section.",
+    "revision": "6392abeae6b5c0795827e0feba9c8a58482b162a",
+    "sha256": "1ef181a7dc0e2ddac0aa1e33c8564ba7eca2089127299b21e3301d6f95fb1246"
+  },
+  "source_digest": "1ef181a7dc0e2ddac0aa1e33c8564ba7eca2089127299b21e3301d6f95fb1246",
+  "sources": {
+    "README.md": {
+      "sha256": "1ef181a7dc0e2ddac0aa1e33c8564ba7eca2089127299b21e3301d6f95fb1246"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let Strategy := fun (n m : ℕ) =>\n    Σ dA : ℕ, Σ dB : ℕ,\n      ((Fin dA × Fin dB) → ℂ) ×\n        (Fin n → Fin m → Matrix (Fin dA) (Fin dA) ℂ) ×\n        (Fin n → Fin m → Matrix (Fin dB) (Fin dB) ℂ)\n  let isPVM := fun (n m d : ℕ)\n      (P : Fin n → Fin m → Matrix (Fin d) (Fin d) ℂ) =>\n    (∀ x a, (P x a).conjTranspose = P x a) ∧\n      (∀ x a, P x a * P x a = P x a) ∧\n      (∀ x a b, a ≠ b → P x a * P x b = 0) ∧\n      (∀ x, (∑ a : Fin m, P x a) = 1)\n  let valid := fun (n m : ℕ) (S : Strategy n m) =>\n    let ⟨dA, dB, ψ, A, B⟩ := S\n    0 < dA ∧ 0 < dB ∧\n      (∑ i : Fin dA × Fin dB, Complex.normSq (ψ i)) = 1 ∧\n      isPVM n m dA A ∧ isPVM n m dB B\n  let win := fun (n m : ℕ) (p : ℝ) (S : Strategy n m) =>\n    let ⟨dA, dB, ψ, A, B⟩ := S\n    let agreement := fun (x y : Fin n) =>\n      Complex.re (∑ a : Fin m, ∑ i : Fin dA × Fin dB, ∑ j : Fin dA × Fin dB,\n        star (ψ i) * A x a i.1 j.1 * B y a i.2 j.2 * ψ j)\n    ∑ x : Fin n, ∑ y : Fin n,\n      if x = y then p / (n : ℝ) * agreement x y\n      else (1 - p) / ((n : ℝ) * ((n : ℝ) - 1)) * (1 - agreement x y)\n  let inRange := fun (n m : ℕ) (p : ℝ) =>\n    2 ≤ m ∧ m < n ∧ 0 < p ∧\n      p < (2 * (n : ℝ) - (m : ℝ)) /\n        (((m : ℝ) + 2) * (n : ℝ) - 2 * (m : ℝ))\n  ∃ construct : ∀ (n m : ℕ) (p : ℝ), inRange n m p → Strategy n m,\n    ∀ (n m : ℕ) (p : ℝ) (h : inRange n m p),\n      valid n m (construct n m p h) ∧\n        ∀ S : Strategy n m, valid n m S →\n          win n m p S ≤ win n m p (construct n m p h)\n",
+    "state": "preparing",
+    "target_digest": "e2f1cb22e598ea76dc0020583cc4d5457e71c1dbf4debe652900095f08e4887e"
+  },
+  "target_id": "proposition"
+}
