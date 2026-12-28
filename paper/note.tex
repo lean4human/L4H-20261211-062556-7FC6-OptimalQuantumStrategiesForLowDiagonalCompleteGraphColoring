@@ -1,0 +1,452 @@
+% Mathesis LaTeX template for research papers and short notes.
+% Shared typography: A4, 11pt, one column, 1in margins, Latin Modern,
+% and a common counter for mathematical environments.
+% Replace the upper-case placeholders and adapt the sections to the argument.
+% There is no required page count, section count or coverage table.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={An unattained quantum value in three-color complete-graph games},pdfauthor={Haobo Ma; The Omega Institute},pdfsubject={Quantum correlations and graph coloring; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% The title states the result and the question it answers.
+\title{An unattained quantum value in\\ three-color complete-graph games}
+\author{Haobo Ma\\\small \href{https://orcid.org/0009-0008-4944-977X}{0009-0008-4944-977X}
+\and The Omega Institute\\\small A project of ChronoAI Pte. Ltd., Singapore}
+\date{28 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Bolduc and Jennings ask for an optimal quantum strategy for complete-graph
+coloring at low diagonal probability. Such a strategy need not exist in
+finite dimensions. For three colors, every integer $n\ge 10^{18}$ and
+$p=(2\sqrt{2}-1)/(n+2\sqrt{2}-2)$, the supremum is
+$1-p+2(1-p)/(n(n-1))$. We approach it at fixed $n$ by varying six
+projections and giving the players different default colors. For the
+upper bound, a cubic matrix inequality controls the overlap of three
+spectral cutoffs without a commutativity assumption. Equality would force
+projections on a nonzero finite-dimensional space to sum to $\sqrt{2}I$.
+Lean verifies the failure of the universal optimizer assertion.
+\end{abstract}
+
+\section{Introduction}
+
+Two players receive vertices of the complete graph on $n$ vertices. With
+probability $p$ they get the same uniform vertex. Otherwise they get a
+uniform ordered pair of distinct vertices. Each outputs one of $m$ colors.
+They win if their colors agree exactly when their vertices agree. They
+share a unit vector in a tensor product of two finite-dimensional complex
+spaces and make local projective measurements indexed by their respective
+inputs. Zero projections are allowed.
+
+Bolduc and Jennings \cite[\S5.1, p.~28]{bj} ask for a general optimal
+quantum strategy below the sufficient threshold for synchronous optimality
+in their Theorem~4.4.6. A synchronous strategy always agrees on equal
+inputs. Ma and Zhang \cite[Corollary~5 and Theorem~7]{mz} give the
+two-color value and a range of synchronous optima. Our earlier
+entanglement bound \cite[\S2]{ent} leaves open the possibility of an
+optimizer in a larger finite dimension. Here we exclude every finite dimension.
+
+Dykema, Paulsen and Prakash \cite[pp.~14--16]{dpp} use rational sums
+of projections to obtain nonattainment in synchronous signed games.
+Only one output pair contributes there. Here the players can arrange for
+only one color to agree by using different defaults. To control strategies
+using all three colors, we estimate how much of the shared state can
+contribute to several colors at once.
+
+\section{Main result}
+
+\begin{theorem}\label{thm:main}
+Let $m=3$, let $n\ge 10^{18}$ be an integer, and put
+\[
+ r=\sqrt{2},\qquad p=\frac{2r-1}{n+2r-2}.
+\]
+The supremum of the winning probabilities of finite-dimensional
+strategies is
+\[
+ 1-p+\frac{2(1-p)}{n(n-1)}.
+\]
+Every such strategy admits a strictly better finite-dimensional strategy.
+\end{theorem}
+
+In particular $0<p<1/3<(2n-3)/(5n-6)$, so the parameters satisfy the
+strict inequalities in the frozen question \cite{formal}. Taking
+$n=10^{18}$ alone disproves the existence of the requested assignment
+of optimal strategies for all $2\le m<n$ and
+$0<p<(2n-m)/((m+2)n-2m)$. We do not locate the transition to synchrony
+or claim that the size bound on $n$ is sharp.
+
+\subsection{A score for agreements}
+
+Write the coefficients of the shared state as a rectangular matrix $S$.
+Use the real inner product $\langle T,V\rangle=\operatorname{Re}
+\operatorname{Tr}(T^*V)$ and its Frobenius norm, so $\|S\|=1$.
+For input $j$ and color $i$ write $P_j^i$ for Alice's projection and
+$R_j^i$ for the transpose of Bob's projection. Both families sum to the
+identity over $i$. The probability of agreement on color $i$ for inputs
+$j,k$ is $\|P_j^i S R_k^i\|^2$, since the two local projections act on
+the coefficient matrix by left and transposed right multiplication.
+Define
+\[
+ d_i=\sum_j\|P_j^i S R_j^i\|^2,\qquad
+ m_i=\sum_{j,k}\|P_j^i S R_k^i\|^2,\qquad
+ \nu_i=2r d_i-m_i,\qquad \nu=\sum_i\nu_i .
+\]
+The diagonal coefficient satisfies
+$p/n+(1-p)/(n(n-1))=2r(1-p)/(n(n-1))$. Thus the winning probability is
+\begin{equation}\label{eq:win}
+ 1-p+\frac{1-p}{n(n-1)}\,\nu .
+\end{equation}
+We will show that $2$ is the least upper bound of $\nu$ and is never a
+score.
+
+\subsection{Approaching the bound with six active inputs}
+
+The rational projection sums of Kruglyak, Rabanovich and Samoilenko
+used in \cite[p.~14]{dpp} motivated our earlier one-color construction
+\cite{discussion}. We give a direct construction with six projections,
+so that the denominator can grow independently of the input count.
+
+\begin{lemma}\label{lem:frame}
+For integers $d\ge1$ and $0\le k\le d$, put $t=3+k/d$ and $c=t/(t-1)$.
+There is a strategy with local dimensions $6d$ and score $2-(r-c)^2$.
+\end{lemma}
+
+\begin{proof}
+First construct six projections $T_1,\ldots,T_6$ on $\mathbb C^d$
+summing to $tI$. For $0\le j<d$ let
+\[
+ x_j=\frac{2j+1-d}{2d},\qquad y_j=-x_{(j-k)\bmod d},
+ \qquad z_j=\mathbf{1}_{j<k}.
+\]
+Then $x_j+y_j=k/d-z_j$, with the subtraction of one exactly when
+$j<k$. Let $X$ be diagonal with entries $x_j$, and let
+$Y e_j=\sqrt{1-x_j^2}\,e_{d-1-j}$. Since $x_{d-1-j}=-x_j$, both
+matrices are self-adjoint, $XY+YX=0$ and $X^2+Y^2=I$. Hence $X\pm Y$
+are involutions, and $(I+X\pm Y)/2$ are projections with sum $I+X$.
+The same construction using the permuted negative diagonal $y$ and the
+correspondingly permuted reversal gives a second pair. Add the diagonal
+projection with entries $z_j$ and the identity to obtain the six
+projections.
+
+Let $V$ be the block column of the $T_j$ and $D_j$ the block matrix
+with $T_j$ in position $(j,j)$ and zero elsewhere. Then $V^*V=tI$,
+$(\sum_jD_j)V=V$ and $D_j VV^*D_j=D_j$. Therefore
+\[
+ W=\sum_jD_j-t^{-1}VV^*
+\]
+is a projection of trace $td-d>0$. Since
+$D_j W D_j=(1-1/t)D_j$, the operators $Q_j=c W D_j W$ are projections
+supported on $W$ with sum $cW$.
+
+Set $Q_j=0$ on the remaining inputs and take
+$S=W/\sqrt{\operatorname{Tr}W}$. Alice's projections and the transposes
+of Bob's projections are respectively
+\[
+ (Q_j,I-Q_j,0),\qquad (Q_j,0,I-Q_j).
+\]
+These are complete measurements. Only the first color can agree.
+Because $WQ_j=Q_j W=Q_j$, we have $d_1=\sum_j\operatorname{Tr}(Q_j)/
+\operatorname{Tr}W=c$. Similarly, summing over both inputs gives
+$m_1=\operatorname{Tr}((\sum_j Q_j)^2)/\operatorname{Tr}W=c^2$.
+Thus $\nu=2rc-c^2=2-(r-c)^2$.
+\end{proof}
+
+Taking $k=\lfloor d(\sqrt2-1)\rfloor$ gives $t\to 2+\sqrt2$ and
+$c\to\sqrt2$. This proves the lower bound at each fixed $n$.
+
+\subsection{Estimating one color at a time}
+
+For a fixed color $i$, suppress the superscript and let
+$X=\sum_j P_j$, $Y=\sum_j R_j$. Their spectra lie in $[0,n]$.
+Choose an eigenbasis for $X$ on the left and one for $Y$ on the right.
+Write $[f]$ for the sum of $f(x,y)|S_{xy}|^2$ over entries in these
+bases, including multiplicities. In particular $m_i=\langle S,XSY\rangle
+=[xy]$. Define $H=2xy/(x+y)$, with $H(0,0)=0$.
+
+The following split uses the method of \cite[\S\S2.2--2.4]{ent}.
+Write $S=T+V$ entrywise in proportions $y/(x+y)$ and $x/(x+y)$,
+putting the entire entry in $T$ at the origin. Projections are contractions,
+so
+\[
+ d_i\le 2\sum_j\big(\|P_j T\|^2+\|V R_j\|^2\big)
+ =2\left[\frac{xy^2+yx^2}{(x+y)^2}\right]=[H],
+\]
+where the quotient is taken to be zero at the origin. It follows that
+$\nu_i\le[g]$ for $g=2rH-xy$.
+
+Retain the entries of $S$ in the square $x,y\le16$ and set the other
+entries to zero. Return the resulting matrix $C_i$ to the original
+bases before comparing colors. Write $b$ for the indicator of the
+square and $\ell=2b-g$. Inside the square,
+\begin{equation}\label{eq:loss}
+ \ell=(r-H)^2+Hu,\qquad u=(x+y)/2-H\ge0 .
+\end{equation}
+Outside the square $x+y>16$, so $g=xy(4r/(x+y)-1)\le-xy/2$.
+Consequently
+\[
+ e_i=2\|C_i\|^2-\nu_i\ge[\ell]\ge0,\qquad
+ E=\sum_i e_i=2w-\nu,\qquad w=\sum_i\|C_i\|^2.
+\]
+The matrices $C_i$ come from different bases. They need not be
+orthogonal, so we cannot conclude that $w\le1$ from their definition.
+
+Put $h=1/(n-r)\le10^{-16}$, $l(x)=x\mathbf1_{x\le16}$ and
+$z(x)=h(x-l(x))$. For each color use spectral calculus to set
+\[
+ L_i=l(X),\quad M_i=l(Y),\quad Z_i=z(X),\quad U_i=z(Y),\quad
+ J_i=U_i+M_i/r .
+\]
+
+\begin{lemma}\label{lem:cost}
+The following estimates hold, as do their counterparts after exchanging
+the two sides and replacing $S,C_i$ by their adjoints.
+\begin{align}
+ \|L_i S-rC_i\|^2,\ \|S M_i-rC_i\|^2 &\le4096 e_i,\label{eq:low}\\
+ \|Z_i S J_i\|^2 &\le64 e_i,\label{eq:pair}\\
+ \langle Z_i S,S U_i\rangle &\le 2h^2 e_i.\label{eq:cross}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Inside the square, $u\le32\ell$. Indeed, for $H\ge1/4$ use $Hu\le\ell$,
+and for $H<1/4$ use $u\le16$ and $r-H\ge3/4$. Also
+$(x-y)^2=2(x+y)u\le64u$. Hence
+\[
+ (x-r)^2+(y-r)^2
+ =\tfrac12(x-y)^2+2(u+H-r)^2
+ \le32u+4u^2+4(H-r)^2\le4096\ell .
+\]
+Outside, $l(x)^2\le xy$ since either $x>16$ or $x\le16<y$.
+The same holds for $l(y)$. Averaging proves \eqref{eq:low}.
+
+Write $j(y)=z(y)+l(y)/r$. Then $0\le z(x)\le2$ and $0\le j(y)\le16$.
+Each function is at most its argument. Their product vanishes on the
+square and is bounded by both $32$ and $xy$ outside. Thus
+$z(x)^2j(y)^2\le32xy\le64\ell$ outside. Likewise
+$z(x)z(y)\le h^2xy\le2h^2\ell$ outside and the product vanishes
+inside. Averaging gives \eqref{eq:pair} and \eqref{eq:cross}.
+\end{proof}
+
+\subsection{How completeness controls the overlap}
+
+Set $A=\sum_i L_i-rI$ and $B=\sum_i M_i-rI$. The sums of $X$ and
+$Y$ over the colors are each $nI$ on their respective spaces. Thus
+\begin{equation}\label{eq:sum}
+ \sum_i Z_i=I-hA,\qquad \sum_i U_i=I-hB.
+\end{equation}
+Measure the error in reconstructing the retained part from the two
+high parts by
+\[
+ \delta_i=C_i-S+Z_i S+S U_i,\qquad
+ D=\sum_i\|\delta_i\|^2,\qquad R=\sqrt{D+E}.
+\]
+Here $R$ is a scalar, distinct from the projections $R_j^i$.
+
+\begin{lemma}\label{lem:cubic}
+If $\nu\ge2$, then $D=E=0$.
+\end{lemma}
+
+\begin{proof}
+First bound $F=\|AS\|+\|SB\|$. Because there are three colors,
+\eqref{eq:sum} gives
+\[
+ \sum_i C_i-S=\sum_i\delta_i+hAS+hSB.
+\]
+Write $AS=\sum_i(L_i S-r C_i)+r(\sum_i C_i-S)$ and do the same on
+the right. By \eqref{eq:low}, each of the three errors per side has
+norm at most $64R$. Therefore
+\[
+ F\le 2(192+3r)R+2rhF\le396R+4hF,\qquad F\le800R .
+\]
+
+The key inequality in the order on self-adjoint matrices is
+\begin{equation}\label{eq:cubic}
+ Z_i^2-Z_i\le -hZ_i A Z_i .
+\end{equation}
+Indeed, $0\le(I-Z_i)Z_i(I-Z_i)=Z_i-2Z_i^2+Z_i^3$, and positivity of
+the other two high parts gives $Z_i^3\le Z_i(\sum_j Z_j)Z_i$.
+Substitute \eqref{eq:sum}. This argument never interchanges two
+operators belonging to different colors.
+
+Since $C_i$ is orthogonal to $Z_i S$ and $S U_i$, and
+$\langle C_i,S\rangle=\|C_i\|^2$, expanding the squares gives
+\begin{align*}
+ D={}&3-w+2\sum_i\langle Z_i S,S U_i\rangle\\
+ &+\sum_i\big(\|Z_i S\|^2-2\langle S,Z_i S\rangle\big)
+  +\sum_i\big(\|S U_i\|^2-2\langle S,S U_i\rangle\big).
+\end{align*}
+By \eqref{eq:cubic} and \eqref{eq:sum} the first sum on the second
+line is at most $-1+hF_A$, where
+\[
+ F_A=\langle S,AS\rangle-\sum_i\langle Z_i S,A Z_i S\rangle .
+\]
+Define $F_B$ in the same way for $S^*,B,U_i$. Using \eqref{eq:cross},
+we get
+\begin{equation}\label{eq:res}
+ D\le1-w+h(F_A+F_B)+4h^2 E .
+\end{equation}
+
+We need an error quadratic in $R$. An estimate linear in $R$ would
+leave room for a small positive loss. Use \eqref{eq:sum} once more to
+write
+\[
+ F_A=h\|AS\|^2+\sum_i\langle A Z_i S,(I-Z_i)S\rangle .
+\]
+In this pairing replace $(I-Z_i)S$ by $S J_i$ plus
+\[
+ v_i=(I-Z_i)S-S J_i=C_i-S M_i/r-\delta_i,\qquad \|v_i\|\le65R
+\]
+by \eqref{eq:low}. Since $A$ and $J_i$ are self-adjoint, the first
+part satisfies
+\[
+ \langle A Z_i S,S J_i\rangle
+ =\langle AS,Z_i S J_i\rangle\le8FR
+\]
+by \eqref{eq:pair}. For the other part use
+$A Z_i S=(AS)(I-J_i)-A v_i$. The operator norms of $J_i$ and $A$
+are at most $16$ and $50$ respectively, so
+$\|A Z_i S\|\le17F+50\cdot65R$. Consequently
+\[
+ F_A\le hF^2+3\big(8FR+(17F+3250R)65R\big)\le10^{12}R^2 .
+\]
+Exchanging sides gives the same bound for $F_B$. If $\nu\ge2$, then
+$1-w\le-E/2$. By \eqref{eq:res},
+\[
+ D+E/2\le 2\cdot10^{12}h(D+E)+4h^2E .
+\]
+Both coefficients on the right, after collecting terms, are less than
+$1/2$. Since $D,E\ge0$, both vanish.
+\end{proof}
+
+\subsection{Equality and the trace obstruction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose $\nu\ge2$. Lemma~\ref{lem:cubic} gives $e_i=0$ for every
+color. Since $w\ge1$, choose a color with $C=C_i\ne0$ and again
+suppress its index on the projections. In the corresponding eigenbases,
+$[\ell]=0$ forces $\ell=0$ wherever $S$ has a nonzero entry. On the
+square, \eqref{eq:loss} gives $H=r$ and $u=0$, hence $x=y=r$.
+Outside the square it gives $xy=0$. Thus
+\[
+ XC=CY=rC,\qquad
+ \sum_{j,k}\|P_j(S-C)R_k\|^2=\langle S-C,X(S-C)Y\rangle=0 .
+\]
+Every agreement probability for this color is unchanged on replacing
+$S$ by $C$. We obtain $m_i=r^2\|C\|^2$ and then $d_i=r\|C\|^2$ from
+$e_i=0$. Since $\langle P_j C,C R_j\rangle=\|P_j C R_j\|^2$,
+\[
+ \sum_j\|P_j C-C R_j\|^2
+ =\langle C,XC\rangle+\langle C,CY\rangle-2d_i=0 .
+\]
+It follows that $P_j C=C R_j$ for every $j$. Adapting the integer-trace argument
+of \cite[lines 157--332]{df}, we observe that each $P_j$ preserves the range of $C$.
+On this space of positive finite dimension $q$ their restrictions are
+projections with sum $rI$. Their traces are integers, whereas $rq$ is
+irrational. This contradiction proves $\nu<2$.
+
+Lemma~\ref{lem:frame} supplies a score closer to $2$ than any given
+finite score. The coefficient of $\nu$ in \eqref{eq:win} is positive,
+which gives both the claimed supremum and strict improvement.
+\end{proof}
+
+\section{Verification and contributions}
+
+In the \href{https://github.com/lean4human/L4H-20261211-062556-7FC6-OptimalQuantumStrategiesForLowDiagonalCompleteGraphColoring/tree/b54e75e72ac5a5fd6c1a7ab1683df5de6c072312/lean/proofs/proposition/Modules}{Lean sources},
+\texttt{Coordinates} and \texttt{Game} give the score conversion.
+\texttt{Frame} and \texttt{Approach} implement Lemma~\ref{lem:frame}
+and its approximation argument. The proof adapts the
+\href{https://github.com/lean4human/L4H-20261211-062557-7FC7-RealOrthogonalQuantumStrategiesForCompleteGraphColoring/tree/1722ae979342565789c5a193807535bafeaa4513/lean/proofs/proposition/Modules}{7FC7 modules}
+by ElonSG (CC BY 4.0), replacing the earlier cutoff by a square.
+\texttt{Square} and \texttt{Pieces} give Lemma~\ref{lem:cost},
+\texttt{Cubic} controls overlap, and \texttt{Rigidity} proves the strict
+bound. The theorem \texttt{LW.Finite.better} gives strict improvement
+for every $n\ge10^{18}$. The final \texttt{wishpool\_disproof}
+specializes to $n=10^{18}$.
+
+The \href{https://github.com/lean4human/L4H-20261211-062556-7FC6-OptimalQuantumStrategiesForLowDiagonalCompleteGraphColoring/releases/tag/paper-proof-pr-3-b54e75e72ac5a5fd6c1a7ab1683df5de6c072312}{verification record}
+for \cite{formal} reports acceptance by the Lean kernel and NanoDa with
+Lean 4.35.0 and Mathlib revision \texttt{56a005855ea1}. The local axiom check
+for the disproof returned only \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The formal check covers the frozen proposition.
+The authors are responsible for its interpretation, this mathematical
+exposition and the account of earlier work.
+
+\paragraph{Methods and contributions.}
+Haobo Ma used Codex through Lean4Human to select the problem, develop
+the proof, verify it in Lean and prepare this paper. The Heca workflow
+automated these steps. The proof agent (GPT-6) constructed the sequence
+of six projections, derived the unrestricted bound and equality argument,
+formalized the disproof and wrote the note. The coordinating Codex agent
+contributed the score conversion, the strategy with distinct defaults
+and the connection with irrational projection sums, and checked the
+scalar estimates. A further Codex agent independently compiled the same
+proof from the submitted files. The coordination and replay agents used
+gpt-6.3-astra. The workflow used Lean4Human Auto and Prove 2.18.8 and
+2.18.9, with PR Paper 2.18.9 for this note.
+
+The Omega Institute's research workflow used these agents to check the
+fixed-input approximation and the exclusion of equality for all finite
+dimensions. This is a joint contribution to one proof. The Omega
+Institute is a project of ChronoAI Pte. Ltd., Singapore, without
+separate legal personality. Lean4Human supplied the problem registry and
+verification infrastructure. The platform gives no general endorsement.
+
+\paragraph{Responsibility and correspondence.}
+The authors share academic responsibility. Haobo Ma (GitHub
+\href{https://github.com/ElonSG}{ElonSG}) is the submitting and
+corresponding author, confirms the right to submit the material and is
+responsible for fidelity to the proof, attribution and corrections.
+Please direct questions and corrections to the
+\href{https://github.com/lean4human/L4H-20261211-062556-7FC6-OptimalQuantumStrategiesForLowDiagonalCompleteGraphColoring/issues}{topic repository}.
+This submission authorizes Lean4Human to archive the PDF and source
+of this edition on Zenodo through its publishing account under CC BY 4.0.
+
+\begin{thebibliography}{9}
+\bibitem{bj} Will Bolduc and Michael Jennings,
+\emph{Quantum Coloring Games on Complete Graphs},
+\href{https://arxiv.org/pdf/2611.19002v1#page=28}{arXiv:2611.19002v1}
+(2026).
+\bibitem{mz} H. Ma and W. Zhang, \emph{Classical optima in Bolduc
+and Jennings's coloring game beyond the binary case of Ambainis et al.},
+\href{https://doi.org/10.5281/zenodo.25601883}{doi:10.5281/zenodo.25601883}
+(2026).
+\bibitem{ent} H. Ma and The Omega Institute, \emph{An entanglement
+obstruction in three-color complete-graph games},
+\href{https://doi.org/10.5281/zenodo.25701121}{doi:10.5281/zenodo.25701121}
+(2026).
+\bibitem{dpp} K. Dykema, V. I. Paulsen and J. Prakash,
+\emph{Non-closure of the set of quantum correlations via graphs},
+\href{https://arxiv.org/pdf/1709.05032v3#page=14}{arXiv:1709.05032v3}
+(2018).
+\bibitem{discussion} ElonSG, \emph{Three colours without commutation
+assumptions}, \href{https://github.com/lean4human/L4H-20261211-062556-7FC6-OptimalQuantumStrategiesForLowDiagonalCompleteGraphColoring/issues/2#issuecomment-8134095871}{Lean4Human 7FC6, discussion 2}, paragraph on fixed input count (2026).
+\bibitem{df} ElonSG, \emph{Minimum entanglement for complete graph coloring},
+\href{https://github.com/lean4human/L4H-20261211-062911-DF5C-MinimumEntanglementForCompleteGraphColoring/blob/701e69ce17172298e8405930341add763a76a309/lean/proofs/proposition/Modules/DF5C.lean#L157-L332}{Lean4Human DF5C, module DF5C, lines 157--332} (2026).
+\bibitem{formal} Lean4Human 7FC6,
+\href{https://github.com/lean4human/L4H-20261211-062556-7FC6-OptimalQuantumStrategiesForLowDiagonalCompleteGraphColoring/blob/b54e75e72ac5a5fd6c1a7ab1683df5de6c072312/lean/targets/proposition/Target.lean}{fixed proposition}
+and \href{https://github.com/lean4human/L4H-20261211-062556-7FC6-OptimalQuantumStrategiesForLowDiagonalCompleteGraphColoring/blob/b54e75e72ac5a5fd6c1a7ab1683df5de6c072312/lean/proofs/proposition/Solution.lean}{ElonSG's Lean disproof},
+\href{https://github.com/lean4human/L4H-20261211-062556-7FC6-OptimalQuantumStrategiesForLowDiagonalCompleteGraphColoring/pull/3}{contribution 3}, commit \texttt{b54e75e72ac5} (2026).
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and ChronoAI Pte. Ltd.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative
+Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}
+% Lean4Human-Zenodo-v1 {"title":"An unattained quantum value in three-color complete-graph games","abstract":"Bolduc and Jennings ask for an optimal quantum strategy for complete-graph coloring at low diagonal probability. Such a strategy need not exist in finite dimensions. For three colors, every integer n >= 10^18 and p = (2 sqrt(2) - 1)/(n + 2 sqrt(2) - 2), the supremum is 1 - p + 2(1-p)/(n(n-1)). We approach it at fixed n by varying six projections and giving the players different default colors. For the upper bound, a cubic matrix inequality controls the overlap of three spectral cutoffs without a commutativity assumption. Equality would force projections on a nonzero finite-dimensional space to sum to sqrt(2) times the identity. Lean verifies the failure of the universal optimizer assertion.","authors":[{"given":"Haobo","family":"Ma","orcid":"0009-0008-4944-977X","contribution":"Haobo Ma used Codex through Lean4Human to construct, formalize and check the three-color nonattainment proof and write the paper."}],"project_contribution":"The Omega Institute research workflow used the same agents to check the fixed-input approximation and rule out equality in arbitrary finite dimensions.","ai_use":"Haobo Ma used Codex through Lean4Human. The proof agent (GPT-6) automated problem selection with the coordinator, developed the six-projection construction, cubic estimate and rigidity proof, ran Lean and wrote this note. The coordinator (gpt-6.3-astra) supplied score and default-color arguments, suggested the irrational projection-sum approach and checked scalar estimates. Another Codex agent (gpt-6.3-astra) independently compiled the same proof. Lean4Human Auto and Prove 2.18.8 and 2.18.9 and PR Paper 2.18.9 were used."}
